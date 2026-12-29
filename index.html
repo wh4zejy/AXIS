@@ -8,7 +8,7 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&family=Marcellus&display=swap" rel="stylesheet">
 <style>
   /* ===== EDIT YOUR BRAND COLORS HERE ===== */
   :root{
@@ -38,7 +38,6 @@
   .axis{font-family:"Marcellus",serif;color:var(--purple);letter-spacing:.06em;line-height:1}
   .vita{font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--coral);line-height:1}
   .serif{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.08}
-  .script{font-family:"Caveat",cursive;font-weight:500;color:var(--coral);line-height:1.1}
   .caps{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:400}
   .star{color:var(--coral)}
   .btn{display:inline-block;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:400;text-decoration:none;padding:16px 32px;border-radius:999px;background:var(--purple);color:var(--white);border:1px solid var(--purple);transition:all .25s;cursor:pointer;font-family:inherit}
@@ -75,12 +74,10 @@
   .tagline{font-family:"Jost";font-weight:400;letter-spacing:.14em;font-size:clamp(17px,2vw,22px);color:var(--purple)}
   .hero p.lede{font-size:18px;max-width:470px;margin:22px 0 30px;color:var(--muted)}
   .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
-  .hero .script.note{font-size:30px;margin-top:28px;transform:rotate(-4deg);display:inline-block}
   .hero-art{position:relative}
   .hero-art .frame{border-radius:34px;overflow:hidden;box-shadow:var(--shadow);background:var(--white)}
   .hero-art .frame img{width:100%}
   .hero-art .float{position:absolute;bottom:-26px;left:-34px;width:46%;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid var(--white);transform:rotate(-4deg)}
-  .hero-art .script{position:absolute;top:-34px;right:-6px;font-size:28px;transform:rotate(6deg);color:var(--purple)}
 
   /* benefits */
   .benefits{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -97,7 +94,6 @@
   .head .caps{color:var(--purple)}
   .head h2{font-size:clamp(40px,5.4vw,64px);margin:12px 0 10px}
   .head p{font-size:18px;max-width:600px;margin:0 auto;color:var(--muted)}
-  .head .script{font-size:30px;display:block;margin-top:6px}
 
   /* featured variety */
   .featured{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:0;background:linear-gradient(120deg,var(--lavender),var(--peach));border-radius:34px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:34px}
@@ -115,8 +111,7 @@
   .card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
   .card:hover .photo img{transform:scale(1.04)}
   .card-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
-  .card-body h3{font-size:30px}
-  .card-body .script{font-size:24px;margin:2px 0 8px}
+  .card-body h3{font-size:30px;margin-bottom:8px}
   .card-body small{color:var(--muted);letter-spacing:.06em}
   .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px}
   .price{font-family:"Cormorant Garamond";font-size:28px;font-weight:600;color:var(--purple)}
@@ -146,16 +141,8 @@
   /* flavorless spotlight */
   .flavorless .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
   .flavorless .photo{border-radius:34px;overflow:hidden;box-shadow:var(--shadow);background:#f3f2f6}
-  .flavorless .big-script{font-size:clamp(44px,5.5vw,64px);color:var(--purple);transform:rotate(-3deg);margin:14px 0 22px}
+  .flavorless h2{font-size:clamp(40px,5.4vw,64px);margin:12px 0 18px}
   .flavorless p{color:var(--muted);font-size:18px;max-width:460px;margin-bottom:28px}
-
-  /* reviews */
-  .reviews{background:var(--white)}
-  .review{background:var(--cream);border-radius:var(--radius);padding:32px}
-  .stars{color:var(--coral);font-size:16px;letter-spacing:4px;margin-bottom:14px}
-  .review p{font-family:"Cormorant Garamond";font-size:23px;font-weight:500;line-height:1.35;margin-bottom:18px}
-  .review b{display:block;font-weight:500}
-  .review small{color:var(--muted)}
 
   /* faq */
   .faq{max-width:780px;margin:0 auto}
@@ -170,7 +157,7 @@
   .signup form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
   .signup input{flex:1;min-width:220px;padding:16px 24px;border:1px solid transparent;border-radius:999px;font-size:16px;font-family:inherit;background:var(--white);color:var(--ink)}
   .signup input:focus{outline:2px solid var(--lavender-mid)}
-  .thanks{margin-top:18px;display:none;font-size:30px}
+  .thanks{margin-top:18px;display:none;font-size:18px}
 
   footer{background:var(--purple-deep);color:var(--cream);padding:70px 0 30px}
   footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
@@ -184,8 +171,33 @@
   footer a:hover{opacity:1;color:var(--peach)}
   .fine{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:24px;margin-top:24px;font-size:12px;opacity:.65}
 
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(160%);background:var(--white);color:var(--purple);padding:14px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .35s;z-index:100;font-size:14px}
-  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  /* pre-order cart */
+  .cart{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;border:0;border-radius:var(--radius);background:var(--white);color:var(--ink);padding:32px;box-shadow:var(--shadow)}
+  .cart::backdrop{background:rgba(64,48,94,.45)}
+  .cart-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .cart h2{font-size:38px}
+  .cart-close{background:none;border:0;width:44px;height:44px;margin-right:-10px;font-size:30px;line-height:1;color:var(--purple);cursor:pointer}
+  .cart-items{list-style:none}
+  .cart-items li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .cart-items .item{flex:1}
+  .cart-items b{display:block;font-weight:500}
+  .cart-items small,.cart-note{color:var(--muted);font-size:14px}
+  .qty{display:flex;align-items:center;gap:4px}
+  .qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--lavender-mid);background:var(--white);color:var(--purple);font-size:18px;cursor:pointer}
+  .qty span{min-width:24px;text-align:center}
+  .cart-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 2px}
+  .cart form{margin-top:18px}
+  .cart label{display:block;font-size:14px;font-weight:400;margin-bottom:14px}
+  .cart input,.cart textarea{display:block;width:100%;margin-top:4px;padding:12px 16px;border:1px solid var(--lavender-mid);border-radius:14px;font:inherit;font-size:16px;background:var(--white);color:var(--ink)}
+  .cart textarea{min-height:76px;resize:vertical}
+  .cart .btn{width:100%;text-align:center}
+  .cart .btn + .btn{margin-top:10px}
+  .cart .btn:disabled{opacity:.6;cursor:wait}
+  .cart-error{color:#a8323a;margin-bottom:12px}
+  .cart-error:empty{display:none}
+  .cart [hidden]{display:none}
+  :focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 
   @media (max-width:900px){
     .hero .wrap,.ritual .wrap,.flavorless .wrap{grid-template-columns:1fr}
@@ -238,7 +250,7 @@
   </defs>
 </svg>
 
-<div class="announce caps">✦ Free shipping on orders $35+ &nbsp;·&nbsp; AXIS a brighter mind ✦</div>
+<div class="announce caps">✦ Now taking pre-orders &nbsp;·&nbsp; Free shipping on orders $35+ &nbsp;·&nbsp; AXIS a brighter mind ✦</div>
 
 <nav>
   <div class="wrap">
@@ -249,7 +261,7 @@
       <a href="#benefits">Benefits</a>
       <a href="#ritual">How It Works</a>
       <a href="#faq">FAQ</a>
-      <a href="#shop" class="btn">Cart<span class="cart-count" id="cartCount">0</span></a>
+      <button type="button" class="btn" id="cartBtn">Pre-Order Cart<span class="cart-count" id="cartCount">0</span></button>
     </div>
   </div>
 </nav>
@@ -262,13 +274,11 @@
       <div class="tagline">AXIS a brighter mind.</div>
       <p class="lede">A daily probiotic powder designed to support your gut and brain health, because a healthier you helps you do more of what you love.</p>
       <div class="hero-btns">
-        <a href="#shop" class="btn">Shop Flavors</a>
+        <a href="#shop" class="btn">Pre-Order Now</a>
         <a href="#ritual" class="btn alt">How It Works</a>
       </div>
-      <div class="script note">Same great you, just brighter. ♡</div>
     </div>
     <div class="hero-art">
-      <span class="script">good things come in small packets ♡</span>
       <div class="frame"><img src="images/sticks.jpg" alt="AXIS Vita stick packets in mixed berry, orange mango, strawberry lemonade, cucumber lime and peach"></div>
       <div class="float"><img src="images/variety-box.jpg" alt="AXIS Vita variety pack box"></div>
     </div>
@@ -300,7 +310,7 @@
         <ul style="margin-top:8px"><li>mixed berry</li><li>orange mango</li><li>strawberry lemonade</li><li>cucumber lime</li><li>peach</li></ul>
         <div class="buy" data-name="Variety Pack">
           <div class="sizes"></div>
-          <div class="price-row" style="padding-top:14px"><span><span class="price"></span> <small class="per"></small></span><button class="add">Add to Cart</button></div>
+          <div class="price-row" style="padding-top:14px"><span><span class="price"></span> <small class="per"></small></span><button type="button" class="add">Pre-Order</button></div>
         </div>
       </div>
     </div>
@@ -322,7 +332,6 @@
         <li><div><h3 class="serif">Pour in</h3><p>Add it to water or your favorite drink.</p></div></li>
         <li><div><h3 class="serif">Stir &amp; sip</h3><p>Dissolves quickly and easily. That's it.</p></div></li>
       </ol>
-      <div class="script" style="font-size:30px;margin-top:22px;transform:rotate(-3deg);display:inline-block">tear open + pour in! ♡</div>
     </div>
   </div>
 </section>
@@ -332,24 +341,9 @@
     <div class="photo"><img src="images/flavorless.jpg" alt="AXIS Vita Flavorless box and packet"></div>
     <div class="text">
       <div class="caps" style="color:var(--purple)">✦ Meet Flavorless</div>
-      <div class="script big-script">Same benefits.<br>No flavor.<br>Just you. ♡</div>
+      <h2 class="serif">Same benefits.<br><span class="vita">No flavor.</span></h2>
       <p>All the gut health, mental clarity and daily balance, with nothing to change the taste of your coffee, smoothie or water. Clean, minimal, and easy.</p>
-      <a href="#shop" class="btn">Shop Flavorless</a>
-    </div>
-  </div>
-</section>
-
-<section class="reviews" id="reviews">
-  <div class="wrap">
-    <div class="head">
-      <div class="caps">✦ Kind Words</div>
-      <h2 class="serif">Loved by <span class="vita">bright</span> minds</h2>
-      <p>Placeholder reviews below. Replace them with real customer quotes before you launch.</p>
-    </div>
-    <div class="grid">
-      <div class="review"><div class="stars">★★★★★</div><p>"Replace with a real customer review about how they feel."</p><b>Customer Name</b><small>Verified Buyer</small></div>
-      <div class="review"><div class="stars">★★★★★</div><p>"Replace with a real customer review about a favorite flavor."</p><b>Customer Name</b><small>Verified Buyer</small></div>
-      <div class="review"><div class="stars">★★★★★</div><p>"Replace with a real customer review about the packets."</p><b>Customer Name</b><small>Verified Buyer</small></div>
+      <a href="#shop" class="btn">Pre-Order Flavorless</a>
     </div>
   </div>
 </section>
@@ -362,6 +356,7 @@
     </div>
     <div class="faq">
       <details><summary>How do I take AXIS Vita?</summary><p>Tear open one packet, pour it into water or your favorite drink, and stir. It dissolves quickly and easily.</p></details>
+      <details><summary>How do pre-orders work?</summary><p>Pick your flavors and pack sizes, then send us your details. You won't pay anything today. We'll email you to confirm your order and arrange payment before it ships.</p></details>
       <details><summary>What is the gut-brain axis?</summary><p>It's the two-way connection between your digestive system and your brain. Caring for your gut is part of feeling your best, body and mind. That's where our name comes from.</p></details>
       <details><summary>What flavors are there?</summary><p>Orange Mango, Strawberry Lemonade, Mixed Berry, Cucumber Lime, Peach, and Flavorless. Can't choose? Try the Variety Pack.</p></details>
       <details><summary>What's in each packet?</summary><p>Add your probiotic strains, CFU count, and other ingredients here.</p></details>
@@ -381,7 +376,7 @@
       <input type="email" placeholder="your@email.com" required aria-label="Email">
       <button class="btn" type="submit">Sign Me Up</button>
     </form>
-    <p class="script thanks" id="thanks">You're in! Check your inbox ♡</p>
+    <p class="thanks" id="thanks">You're in! Check your inbox.</p>
   </div>
 </section>
 
@@ -398,17 +393,39 @@
   </div>
 </footer>
 
-<div class="toast" id="toast">✦ Added to cart</div>
+<dialog class="cart" id="cart" aria-labelledby="cartTitle">
+  <div class="cart-top"><h2 class="serif" id="cartTitle">Your pre-order</h2><button type="button" class="cart-close" aria-label="Close" data-close>×</button></div>
+  <div id="cartEmpty"><p style="margin-bottom:20px">Your cart is empty. Pick a flavor to get started.</p><button type="button" class="btn" data-close>Browse Flavors</button></div>
+  <div id="cartFull">
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-total"><span>Pre-order total</span><span class="price" id="cartTotal"></span></div>
+    <p class="cart-note">No payment today. We'll email you to confirm and arrange payment before your order ships.</p>
+    <form id="preorderForm">
+      <label>Full name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Shipping address<textarea name="address" autocomplete="street-address" required></textarea></label>
+      <p class="cart-error" id="cartError" role="alert"></p>
+      <button class="btn" type="submit">Place Pre-Order</button>
+      <button class="btn alt" type="button" data-close>Keep Shopping</button>
+    </form>
+  </div>
+  <div id="cartDone" role="status" hidden><p style="margin-bottom:20px">Thank you! We've received your pre-order and will email you to confirm the details.</p><button type="button" class="btn" data-close>Done</button></div>
+</dialog>
 
 <script>
+  // ===== CONNECT YOUR PRE-ORDERS HERE =====
+  // Paste the form address from a form service such as Formspree (looks like https://formspree.io/f/abcdwxyz).
+  // Each pre-order is then sent there. If this is left empty, customers can't submit a pre-order.
+  const PREORDER_URL = "https://formspree.io/f/xkjbyqyn";
+
   // ===== EDIT YOUR PRODUCTS HERE =====
   const products = [
-    { name: "Orange Mango",        note: "sunny & sweet",  img: "images/orange-mango.jpg" },
-    { name: "Strawberry Lemonade", note: "bright & zesty", img: "images/strawberry-lemonade.jpg" },
-    { name: "Mixed Berry",         note: "juicy & bold",   img: "images/mixed-berry.jpg" },
-    { name: "Cucumber Lime",       note: "cool & crisp",   img: "images/cucumber-lime.jpg" },
-    { name: "Peach",               note: "soft & dreamy",  img: "images/peach.jpg" },
-    { name: "Flavorless",          note: "just you",       img: "images/flavorless.jpg" },
+    { name: "Orange Mango", img: "images/orange-mango.jpg" },
+    { name: "Strawberry Lemonade", img: "images/strawberry-lemonade.jpg" },
+    { name: "Mixed Berry", img: "images/mixed-berry.jpg" },
+    { name: "Cucumber Lime", img: "images/cucumber-lime.jpg" },
+    { name: "Peach", img: "images/peach.jpg" },
+    { name: "Flavorless", img: "images/flavorless.jpg" },
   ];
 
   // ===== EDIT PACK SIZES & PRICES HERE (applies to every flavor + Variety Pack) =====
@@ -422,11 +439,10 @@
       <div class="photo"><img src="${p.img}" alt="AXIS Vita ${p.name} box and packet" loading="lazy"></div>
       <div class="card-body">
         <h3 class="serif">${p.name}</h3>
-        <span class="script">${p.note} ♡</span>
         <small>Available in 16-pack for $48.00 or 96-pack for $120.00.</small>
         <div class="buy" data-name="${p.name}">
           <div class="sizes"></div>
-          <div class="price-row"><span><span class="price"></span> <small class="per"></small></span><button class="add">Add to Cart</button></div>
+          <div class="price-row"><span><span class="price"></span> <small class="per"></small></span><button type="button" class="add">Pre-Order</button></div>
         </div>
       </div>
     </div>`).join("");
@@ -448,15 +464,106 @@
     show(0);
   });
 
-  let count = 0;
-  const toast = document.getElementById("toast");
+  // pre-order cart: { "Peach|0": 2 } means two of size 0 (16-pack)
+  const $ = id => document.getElementById(id);
+  const names = ["Variety Pack", ...products.map(p => p.name)];
+  let cart = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem("axis-preorder")) || {};
+    for (const key in saved) {
+      const [name, i] = key.split("|");
+      if (names.includes(name) && sizes[i] && Number.isInteger(saved[key]) && saved[key] > 0) cart[key] = saved[key];
+    }
+  } catch {}
+
+  const lines = () => Object.entries(cart).map(([key, qty]) => {
+    const [name, i] = key.split("|");
+    return { key, name, qty, size: sizes[i], total: sizes[i].price * qty };
+  });
+  const cartTotal = () => lines().reduce((sum, l) => sum + l.total, 0);
+
+  function renderCart() {
+    const all = lines();
+    $("cartCount").textContent = all.reduce((n, l) => n + l.qty, 0);
+    $("cartEmpty").hidden = all.length > 0;
+    $("cartFull").hidden = all.length === 0;
+    $("cartTotal").textContent = money(cartTotal());
+    $("cartItems").innerHTML = all.map(l => `
+      <li><div class="item"><b>${l.name}</b><small>${l.size.label} · ${money(l.total)}</small></div>
+      <div class="qty"><button type="button" data-key="${l.key}" data-step="-1" aria-label="Remove one ${l.name} ${l.size.label}">−</button><span>${l.qty}</span><button type="button" data-key="${l.key}" data-step="1" aria-label="Add one ${l.name} ${l.size.label}">+</button></div></li>`).join("");
+    try { localStorage.setItem("axis-preorder", JSON.stringify(cart)); } catch {}
+  }
+  function changeQty(key, step) {
+    cart[key] = (cart[key] || 0) + step;
+    if (cart[key] < 1) delete cart[key];
+    renderCart();
+  }
+  function openCart() {
+    $("cartDone").hidden = true;
+    $("cartError").textContent = "";
+    renderCart();
+    $("cart").showModal();
+  }
+
   document.querySelectorAll(".add").forEach(b => b.addEventListener("click", () => {
     const buy = b.closest(".buy");
-    document.getElementById("cartCount").textContent = ++count;
-    toast.textContent = `✦ ${buy.dataset.name} (${sizes[buy.dataset.size].label}) added to cart`;
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 1800);
+    changeQty(buy.dataset.name + "|" + buy.dataset.size, 1);
+    openCart();
   }));
+  $("cartBtn").addEventListener("click", () => {
+    document.querySelector(".links").classList.remove("open");
+    openCart();
+  });
+  $("cartItems").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const { key, step } = b.dataset;
+    changeQty(key, +step);
+    // the list was redrawn, so put keyboard focus back
+    ([...$("cartItems").querySelectorAll("button")].find(x => x.dataset.key === key && x.dataset.step === step) || $("cart").querySelector(".cart-close")).focus();
+  });
+  $("cart").addEventListener("click", e => {
+    if (e.target === $("cart") || e.target.closest("[data-close]")) $("cart").close();
+  });
+
+  $("preorderForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.target, button = form.querySelector("[type=submit]");
+    $("cartError").textContent = "";
+    if (!PREORDER_URL) {
+      $("cartError").textContent = "Pre-orders aren't open just yet. Please check back soon.";
+      console.warn("Set PREORDER_URL in index.html to start receiving pre-orders.");
+      return;
+    }
+    const order = {
+      ...Object.fromEntries(new FormData(form)),
+      order: lines().map(l => `${l.qty} x ${l.name} (${l.size.label}) ${money(l.total)}`).join("\n"),
+      total: money(cartTotal()),
+    };
+    // lock the cart while sending so it can't change or be sent twice
+    const controls = $("cartFull").querySelectorAll("button, input, textarea");
+    controls.forEach(c => c.disabled = true);
+    button.textContent = "Sending…";
+    try {
+      const res = await fetch(PREORDER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(order),
+      });
+      if (!res.ok) throw new Error(res.status);
+      cart = {};
+      form.reset();
+      renderCart();
+      $("cartEmpty").hidden = true;
+      $("cartDone").hidden = false;
+    } catch {
+      $("cartError").textContent = "Sorry, your pre-order didn't go through. Please try again.";
+    } finally {
+      controls.forEach(c => c.disabled = false);
+      button.textContent = "Place Pre-Order";
+    }
+  });
+  renderCart();
 
   document.getElementById("signupForm").addEventListener("submit", e => {
     e.preventDefault();
