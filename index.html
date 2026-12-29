@@ -379,7 +379,19 @@
     <p class="thanks" id="thanks">You're in! Check your inbox.</p>
   </div>
 </section>
-
+<section id="contact" style="text-align:center">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:30px">
+      <div class="caps">✦ Say Hello</div>
+      <h2 class="serif">Contact <span class="vita">us</span></h2>
+      <p>Questions about AXIS Vita or your pre-order? Email us at probioticaxis@gmail.com or message us on Instagram at @probiotic.axis.</p>
+    </div>
+    <div class="hero-btns" style="justify-content:center">
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=probioticaxis@gmail.com" target="_blank" rel="noopener">Email Us</a>
+      <a class="btn alt" href="https://www.instagram.com/probiotic.axis/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
 <footer>
   <div class="wrap">
     <div>
@@ -387,8 +399,8 @@
       <p class="tagline">AXIS a brighter mind.</p>
     </div>
     <div><h5>Shop</h5><ul><li><a href="#shop">All Flavors</a></li><li><a href="#shop">Variety Pack</a></li><li><a href="#shop">Flavorless</a></li></ul></div>
-    <div><h5>Info</h5><ul><li><a href="#benefits">Benefits</a></li><li><a href="#faq">FAQ</a></li><li><a href="mailto:hello@example.com">Contact</a></li></ul></div>
-    <div><h5>Follow</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li></ul></div>
+    <div><h5>Info</h5><ul><li><a href="#benefits">Benefits</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h5>Follow</h5><ul><li><a href="https://www.instagram.com/probiotic.axis/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     <p class="fine">© <span id="yr"></span> AXIS. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
   </div>
 </footer>
@@ -565,10 +577,26 @@
   });
   renderCart();
 
-  document.getElementById("signupForm").addEventListener("submit", e => {
+    document.getElementById("signupForm").addEventListener("submit", async e => {
     e.preventDefault();
-    e.target.style.display = "none";
-    document.getElementById("thanks").style.display = "block";
+    const form = e.target;
+    const button = form.querySelector("button");
+    const message = document.getElementById("thanks");
+    button.disabled = true;
+    try {
+      const res = await fetch(PREORDER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ type: "Newsletter signup", email: form.querySelector("input").value }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.style.display = "none";
+      message.textContent = "You're in! We'll email you your 15% off.";
+    } catch {
+      message.textContent = "Sorry, that didn't go through. Please try again.";
+    }
+    message.style.display = "block";
+    button.disabled = false;
   });
   document.querySelectorAll(".links a").forEach(a => a.addEventListener("click", () => document.querySelector(".links").classList.remove("open")));
   document.getElementById("yr").textContent = new Date().getFullYear();
