@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Education · AXIS Vita</title>
+<meta name="description" content="Learn how your gut and brain work together, what the research says about probiotics, and simple habits you can start this week.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  /* ===== EDIT YOUR BRAND COLORS HERE ===== */
+  :root{
+    --cream:#faf6f1;
+    --white:#fffdfa;
+    --lavender:#ece4f8;
+    --lavender-mid:#d8caf1;
+    --purple:#6b4aa8;
+    --purple-deep:#4a3381;
+    --coral:#ef8b62;
+    --peach:#fcdcc8;
+    --pink:#f9d3dd;
+    --mint:#ddf0d2;
+    --butter:#fbe8bf;
+    --ink:#40305e;
+    --muted:#7d7092;
+    --line:#ebe2d8;
+    --radius:26px;
+    --shadow:0 20px 44px -24px rgba(74,51,129,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Jost",system-ui,sans-serif;font-weight:300;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .axis{font-family:"Marcellus",serif;color:var(--purple);letter-spacing:.06em;line-height:1}
+  .vita{font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--coral);line-height:1}
+  .serif{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.08}
+  .caps{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:400}
+  .star{color:var(--coral)}
+  .btn{display:inline-block;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:400;text-decoration:none;padding:16px 32px;border-radius:999px;background:var(--purple);color:var(--white);border:1px solid var(--purple);transition:all .25s;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--purple-deep);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn.alt{background:transparent;color:var(--purple)}
+  .btn.alt:hover{background:var(--white)}
+
+  .announce{background:linear-gradient(90deg,var(--peach),var(--pink),var(--lavender),var(--mint),var(--butter));text-align:center;padding:10px 16px;color:var(--ink)}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(250,246,241,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo svg{width:38px;height:38px}
+  .logo .axis{font-size:24px;letter-spacing:.14em}
+  .logo .vita{font-size:24px;margin-left:2px}
+  .links{display:flex;gap:30px;align-items:center}
+  .links a{text-decoration:none;font-size:14px;letter-spacing:.05em}
+  .links a:not(.btn):hover{color:var(--purple)}
+  .links .btn{padding:11px 22px}
+  .cart-count{display:inline-block;margin-left:6px;background:var(--peach);color:var(--ink);border-radius:999px;padding:0 8px;font-size:11px}
+  .menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--purple)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(circle at 8% 15%,var(--peach) 0,transparent 40%),
+      radial-gradient(circle at 92% 25%,var(--lavender-mid) 0,transparent 42%),
+      radial-gradient(circle at 70% 95%,var(--pink) 0,transparent 40%),
+      var(--cream)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding-top:70px;padding-bottom:90px}
+  .hero .caps{color:var(--purple)}
+  .hero h1{margin:16px 0 6px}
+  .hero h1 .axis{display:block;font-size:clamp(70px,10vw,128px);font-weight:400}
+  .hero h1 .vita{display:block;font-size:clamp(60px,8.5vw,108px);margin-top:-4px}
+  .tagline{font-family:"Jost";font-weight:400;letter-spacing:.14em;font-size:clamp(17px,2vw,22px);color:var(--purple)}
+  .hero p.lede{font-size:18px;max-width:470px;margin:22px 0 30px;color:var(--muted)}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-art{position:relative}
+  .hero-art .frame{border-radius:34px;overflow:hidden;box-shadow:var(--shadow);background:var(--white)}
+  .hero-art .frame img{width:100%}
+  .hero-art .float{position:absolute;bottom:-26px;left:-34px;width:46%;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:6px solid var(--white);transform:rotate(-4deg)}
+
+  /* benefits */
+  .benefits{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .benefits .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-top:46px;padding-bottom:46px}
+  .benefit{text-align:center;padding:0 24px}
+  .benefit + .benefit{border-left:1px solid var(--line)}
+  .icon{width:74px;height:74px;border:1.5px solid var(--purple);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--purple);margin-bottom:14px}
+  .icon svg{width:38px;height:38px}
+  .benefit h3{font-size:14px;letter-spacing:.24em;text-transform:uppercase;font-weight:400;color:var(--purple);margin-bottom:6px}
+  .benefit p{color:var(--muted)}
+
+  section{padding:100px 0}
+  .head{text-align:center;margin-bottom:54px}
+  .head .caps{color:var(--purple)}
+  .head h2{font-size:clamp(40px,5.4vw,64px);margin:12px 0 10px}
+  .head p{font-size:18px;max-width:600px;margin:0 auto;color:var(--muted)}
+
+  /* featured variety */
+  .featured{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:0;background:linear-gradient(120deg,var(--lavender),var(--peach));border-radius:34px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:34px}
+  .featured img{width:100%;height:100%;object-fit:cover}
+  .featured .info{padding:44px}
+  .featured h3{font-size:46px}
+  .featured ul{list-style:none;margin:18px 0 24px;columns:2;color:var(--ink)}
+  .featured li::before{content:"✦ ";color:var(--coral)}
+  .pill{display:inline-block;background:var(--white);border-radius:999px;padding:5px 14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .3s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-8px)}
+  .card .photo{aspect-ratio:4/4.4;overflow:hidden}
+  .card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .card:hover .photo img{transform:scale(1.04)}
+  .card-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .card-body h3{font-size:30px;margin-bottom:8px}
+  .card-body small{color:var(--muted);letter-spacing:.06em}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px}
+  .price{font-family:"Cormorant Garamond";font-size:28px;font-weight:600;color:var(--purple)}
+  .add{background:var(--lavender);color:var(--purple);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:all .2s}
+  .add:hover{background:var(--purple);color:var(--white)}
+  .sizes{display:flex;gap:8px;margin-top:16px}
+  .size{flex:1;position:relative;background:var(--white);border:1px solid var(--lavender-mid);color:var(--ink);border-radius:14px;padding:10px 8px;font-family:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+  .size:hover{border-color:var(--purple)}
+  .size.active{border-color:var(--purple);background:var(--lavender);color:var(--purple);font-weight:500}
+  .size em{position:absolute;top:-9px;right:8px;background:var(--coral);color:var(--white);font-style:normal;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px}
+  .per{display:block;color:var(--muted);font-size:13px;line-height:1.2}
+  .add{white-space:nowrap}
+
+  /* ritual */
+  .ritual{background:linear-gradient(180deg,var(--cream),var(--lavender))}
+  .ritual .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .ritual .photo{position:relative;border-radius:34px;overflow:hidden;box-shadow:var(--shadow)}
+  .ritual .photo img{width:100%}
+  .steps{list-style:none;counter-reset:s}
+  .steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--lavender-mid)}
+  .steps li::before{counter-increment:s;content:"0" counter(s);font-family:"Cormorant Garamond";font-weight:600;font-size:42px;line-height:1;color:var(--coral)}
+  .steps h3{font-size:28px;margin-bottom:4px}
+  .steps p{color:var(--muted)}
+  .ritual .head{text-align:left;margin-bottom:20px}
+  .ritual .head p{margin:0}
+
+  /* flavorless spotlight */
+  .flavorless .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .flavorless .photo{border-radius:34px;overflow:hidden;box-shadow:var(--shadow);background:#f3f2f6}
+  .flavorless h2{font-size:clamp(40px,5.4vw,64px);margin:12px 0 18px}
+  .flavorless p{color:var(--muted);font-size:18px;max-width:460px;margin-bottom:28px}
+
+  /* faq */
+  .faq{max-width:780px;margin:0 auto}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;padding:24px 4px;font-family:"Cormorant Garamond";font-size:25px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"Jost";font-weight:300;font-size:28px;color:var(--purple);transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 4px 24px;color:var(--muted)}
+
+  .signup{background:linear-gradient(120deg,var(--peach),var(--pink),var(--lavender))}
+  .signup form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .signup input{flex:1;min-width:220px;padding:16px 24px;border:1px solid transparent;border-radius:999px;font-size:16px;font-family:inherit;background:var(--white);color:var(--ink)}
+  .signup input:focus{outline:2px solid var(--lavender-mid)}
+  .thanks{margin-top:18px;display:none;font-size:18px}
+
+  footer{background:var(--purple-deep);color:var(--cream);padding:70px 0 30px}
+  footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+  footer .axis{color:var(--cream)}
+  footer .vita{color:var(--peach)}
+  footer .tagline{color:var(--lavender);margin-top:12px;font-size:15px}
+  footer h5{font-weight:400;font-size:12px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.2em;color:var(--peach)}
+  footer ul{list-style:none}
+  footer li{margin-bottom:8px}
+  footer a{text-decoration:none;opacity:.8}
+  footer a:hover{opacity:1;color:var(--peach)}
+  .fine{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:24px;margin-top:24px;font-size:12px;opacity:.65}
+
+
+  :focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+  @media (max-width:900px){
+    .hero .wrap,.ritual .wrap,.flavorless .wrap{grid-template-columns:1fr}
+    .hero .wrap{text-align:center;padding-top:44px;gap:70px}
+    .hero p.lede{margin-left:auto;margin-right:auto}
+    .hero-btns{justify-content:center}
+    .hero-art{max-width:460px;margin:0 auto}
+    .hero-art .float{left:-10px}
+    .benefits .wrap{padding-top:34px;padding-bottom:34px}
+    .benefit{padding:0 8px}
+    .icon{width:56px;height:56px}
+    .icon svg{width:30px;height:30px}
+    .benefit h3{font-size:11px;letter-spacing:.14em}
+    .benefit p{font-size:13px;line-height:1.45}
+    .featured{grid-template-columns:1fr}
+    .featured .info{padding:30px}
+    .grid{grid-template-columns:1fr 1fr}
+    footer .wrap{grid-template-columns:1fr 1fr}
+    .links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);flex-direction:column;padding:24px;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+    section{padding:76px 0}
+    .flavorless .text{text-align:center}
+    .flavorless p{margin-left:auto;margin-right:auto}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .featured ul{columns:1}
+    .featured h3{font-size:38px}
+  }
+
+  /* ===== EDUCATION PAGE ===== */
+  .links a[aria-current]{color:var(--purple);font-weight:500}
+  section[id]{scroll-margin-top:60px}
+  .edu-hero{padding:90px 0;text-align:center;background:linear-gradient(120deg,var(--peach),var(--pink),var(--lavender))}
+  .edu-hero h1{font-size:clamp(46px,7vw,82px);margin-bottom:18px}
+  .edu-hero p{font-size:19px;max-width:600px;margin:0 auto 30px}
+  .edu-hero .hero-btns{justify-content:center}
+  .split{display:grid;grid-template-columns:1fr 1.5fr;gap:60px}
+  .split h2,.habits h2{font-size:clamp(36px,4.6vw,54px)}
+  .prose p{font-size:18px;margin-bottom:16px;max-width:65ch}
+  .src{font-size:14px!important;color:var(--muted)}
+  .src a,.plain a{color:var(--purple)}
+  .habits{background:var(--white)}
+  .habit-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:40px}
+  .habit-row .num{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:46px;line-height:1;color:var(--coral)}
+  .habit-row h3{font-size:28px;margin:8px 0}
+  .habit-row p{margin-bottom:10px}
+  .plan{background:var(--lavender)}
+  .planner{background:var(--white);border-radius:var(--radius);padding:30px;max-width:860px;margin:0 auto}
+  .goal{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .goal>span,.goal>input{flex:1;min-width:0;font-size:17px;font-weight:400}
+  .goal>input{font-family:inherit;color:var(--ink);background:var(--white);border:1px solid var(--lavender-mid);border-radius:12px;padding:9px 14px}
+  .days{display:flex;gap:6px}
+  .days button{width:40px;height:40px;border-radius:50%;border:1px solid var(--lavender-mid);background:var(--white);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+  .days button:hover{border-color:var(--purple)}
+  .days button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:var(--white)}
+  .plan-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;flex-wrap:wrap}
+  .plan-foot button{background:none;border:0;color:var(--purple);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0}
+  .plain{padding-left:22px;font-size:18px}
+  .plain li{margin-bottom:10px;max-width:62ch}
+  .help{background:var(--peach)}
+  @media (max-width:900px){.split,.habit-row{grid-template-columns:1fr;gap:28px}}
+  @media (max-width:640px){
+    .planner{padding:20px}
+    .goal{flex-direction:column;align-items:stretch;gap:12px}
+    .days{justify-content:space-between}
+  }
+</style>
+</head>
+<body>
+
+<!-- Icons + logo mark (reusable) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="split" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ef8b62"/><stop offset=".49" stop-color="#f0a079"/>
+      <stop offset=".51" stop-color="#8462c4"/><stop offset="1" stop-color="#6b4aa8"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <path d="M43 13 A38 38 0 0 0 43 87" fill="none" stroke="#ef8b62" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M57 13 A38 38 0 0 1 57 87" fill="none" stroke="#6b4aa8" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M50 2 C51.5 38 53 46 72 50 C53 54 51.5 62 50 98 C48.5 62 47 54 28 50 C47 46 48.5 38 50 2Z" fill="url(#split)"/>
+    </symbol>
+    <symbol id="i-gut" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9h18a5 5 0 0 1 0 10H17a4.5 4.5 0 0 0 0 9h14a4.5 4.5 0 0 1 0 9H21a3 3 0 0 0 0 6h3"/><path d="M15 9a5 5 0 0 0 0 10"/></g></symbol>
+    <symbol id="i-brain" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 10v30"/><path d="M24 12c-1-3-6-4-8-1-4-1-7 3-5 6-4 1-5 6-2 9-2 3 0 7 4 7 0 4 5 6 8 4 2 1 3 0 3-1"/><path d="M24 12c1-3 6-4 8-1 4-1 7 3 5 6 4 1 5 6 2 9 2 3 0 7-4 7 0 4-5 6-8 4-2 1-3 0-3-1"/><path d="M17 20c2 0 4 1 4 4M31 20c-2 0-4 1-4 4M15 29c2 1 4 0 5-2M33 29c-2 1-4 0-5-2"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="7"/><path d="M24 7v5M24 36v5M7 24h5M36 24h5M12 12l3.5 3.5M32.5 32.5L36 36M36 12l-3.5 3.5M15.5 32.5L12 36"/></g></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="AXIS Vita home"><svg><use href="#mark"/></svg><span class="axis">AXIS</span><span class="vita">Vita</span></a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="index.html#shop">Shop</a>
+      <a href="index.html#benefits">Benefits</a>
+      <a href="index.html#ritual">How It Works</a>
+      <a href="education.html" aria-current="page">Education</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#shop" class="btn">Pre-Order</a>
+    </div>
+  </div>
+</nav>
+
+<header class="edu-hero">
+  <div class="wrap">
+    <h1 class="serif">Take charge of your <span class="vita">health</span></h1>
+    <p>Learn how your gut and brain work together, then choose a few small habits to start this week.</p>
+    <div class="hero-btns"><a href="#plan" class="btn">Plan My Week</a><a href="#gut-brain" class="btn alt">Start Learning</a></div>
+  </div>
+</header>
+
+<section id="gut-brain">
+  <div class="wrap split">
+    <h2 class="serif">Your gut and brain <span class="vita">talk</span></h2>
+    <div class="prose">
+      <p>The walls of your digestive tract contain their own network of nerves, called the enteric nervous system. It has more than 500 million neurons, and some scientists call it the "second brain."</p>
+      <p>Messages travel both ways. The vagus nerve is the main link, carrying information from your gut to your brain and instructions back again. That connection is the "axis" in our name.</p>
+      <p>The microbes living in your gut are part of the conversation too. They help you digest food, and they help make some of the chemical messengers that pass between gut and brain.</p>
+      <p class="src">Source: <a href="https://my.clevelandclinic.org/health/body/the-gut-brain-connection" target="_blank" rel="noopener">Cleveland Clinic</a>, <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works" target="_blank" rel="noopener">NIDDK</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="habits" id="habits">
+  <div class="wrap">
+    <h2 class="serif">Three habits <span class="vita">worth building</span></h2>
+    <div class="habit-row">
+      <div><div class="num">22 to 34 g</div><h3 class="serif">Fiber a day</h3><p>The amount depends on your age and sex. Try oatmeal, lentils, beans, berries, apples with the skin on, broccoli or almonds. Add fiber gradually and drink plenty of liquids.</p><p class="src">Source: <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition" target="_blank" rel="noopener">NIDDK</a></p></div>
+      <div><div class="num">150 min</div><h3 class="serif">Movement a week</h3><p>For adults, that could be 30 minutes of brisk walking, 5 days a week. Add muscle-strengthening activity on 2 days.</p><p class="src">Source: <a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener">CDC</a></p></div>
+      <div><div class="num">7+ hours</div><h3 class="serif">Sleep a night</h3><p>That's the recommendation for adults 18 to 60. If you regularly have trouble sleeping, talk to your healthcare provider.</p><p class="src">Source: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="serif">Plan <span class="vita">your week</span></h2>
+      <p>Tap a day each time you follow through. You don't need a perfect week. Pick one habit and build from there.</p>
+    </div>
+    <div class="planner">
+      <div id="goals"></div>
+      <div class="plan-foot"><span id="progress" role="status"></span><button type="button" id="clearWeek">Clear this week</button></div>
+      <p class="src">Saved only in this browser. We never see it. The days clear each Monday.</p>
+    </div>
+  </div>
+</section>
+
+<section id="probiotics">
+  <div class="wrap split">
+    <h2 class="serif">Probiotics, <span class="vita">honestly</span></h2>
+    <div class="prose">
+      <p>Probiotics are live microorganisms intended to have health benefits. Common types include <i>Lactobacillus</i> and <i>Bifidobacterium</i>.</p>
+      <p>Research shows promise for some uses, but there is still a lot scientists don't know, including which probiotics help, how much to take and who benefits most. Different strains can have different effects, so results for one don't automatically apply to another.</p>
+      <p>In the U.S., dietary supplements don't need FDA approval before they're sold. Read the label, look for the specific strains, and follow the directions.</p>
+      <p>Probiotics have a long history of apparently safe use in healthy people. The risk of harm is higher for people who are seriously ill or have a weakened immune system, and for premature infants. Check with your healthcare provider before starting one, and don't use a probiotic as a reason to put off getting care.</p>
+      <p class="src">Source: <a href="https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety" target="_blank" rel="noopener">NCCIH</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="habits" id="ask">
+  <div class="wrap split">
+    <h2 class="serif">Questions to bring <span class="vita">to your doctor</span></h2>
+    <ul class="plain">
+      <li>Is a probiotic a good idea for me, given my health history?</li>
+      <li>Could it affect any medicines I take?</li>
+      <li>Is there a strain with good evidence for what I'm hoping to improve?</li>
+      <li>How long should I try it, and how will I know if it's helping?</li>
+      <li>Am I getting enough fiber, sleep and activity?</li>
+      <li>Which screenings or checkups am I due for?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="help" id="get-help">
+  <div class="wrap split">
+    <h2 class="serif">When to get medical help</h2>
+    <div class="prose">
+      <p>Contact a doctor right away if you have constipation or diarrhea along with any of these:</p>
+      <ul class="plain" style="margin-bottom:16px">
+        <li>Blood in your stool, bleeding from the rectum, or black, tarry stool</li>
+        <li>Severe or constant pain in your abdomen</li>
+        <li>Vomiting or a fever</li>
+        <li>Losing weight without trying</li>
+        <li>Signs of dehydration, such as extreme thirst, dizziness or dark urine</li>
+        <li>Being unable to pass gas</li>
+      </ul>
+      <p>Adults should also call if diarrhea lasts more than 2 days. Children can get sick faster, so call sooner for them. This list doesn't cover everything. In an emergency, call 911 or your local emergency number.</p>
+      <p class="src">Source: <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/symptoms-causes" target="_blank" rel="noopener">NIDDK on constipation</a>, <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/diarrhea/symptoms-causes" target="_blank" rel="noopener">NIDDK on diarrhea</a></p>
+    </div>
+  </div>
+</section>
+
+<section style="padding:44px 0;text-align:center"><div class="wrap"><p style="max-width:680px;margin:0 auto;color:var(--muted)">This page is general education, not medical advice. The habits and research here are not claims about AXIS Vita. Talk to a healthcare professional about your own health.</p></div></section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="index.html" class="logo" aria-label="AXIS Vita home"><svg><use href="#mark"/></svg><span class="axis">AXIS</span><span class="vita">Vita</span></a>
+      <p class="tagline">AXIS a brighter mind.</p>
+    </div>
+    <div><h5>Shop</h5><ul><li><a href="index.html#shop">All Flavors</a></li><li><a href="index.html#shop">Variety Pack</a></li><li><a href="index.html#shop">Flavorless</a></li></ul></div>
+    <div><h5>Info</h5><ul><li><a href="index.html#benefits">Benefits</a></li><li><a href="education.html">Education</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+    <div><h5>Follow</h5><ul><li><a href="https://www.instagram.com/probiotic.axis/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    <p class="fine">© <span id="yr"></span> AXIS. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+  </div>
+</footer>
+
+<script>
+  // ===== EDIT THE WEEKLY HABITS HERE =====
+  const habits = ["Ate a high-fiber food", "Moved for 30 minutes", "Slept 7 hours or more", "Checked in with how I feel"];
+
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const goals = document.getElementById("goals");
+  const monday = new Date();
+  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const week = monday.toDateString();
+
+  let plan = { week, done: {}, own: "" };
+  try {
+    const saved = JSON.parse(localStorage.getItem("axis-week"));
+    if (saved) plan = { week, done: saved.week === week ? saved.done || {} : {}, own: saved.own || "" };
+  } catch {}
+
+  goals.innerHTML = [...habits, null].map((h, i) => `
+    <div class="goal">${h ? `<span>${h}</span>` : `<input id="own" maxlength="60" placeholder="Add your own goal" aria-label="Your own goal">`}
+      <div class="days" role="group" aria-label="${h || "Your own goal"}">${days.map((d, j) => `<button type="button" data-key="${i}-${j}" aria-label="${d}">${d[0]}</button>`).join("")}</div></div>`).join("");
+  const own = document.getElementById("own");
+  own.value = plan.own;
+
+  function update() {
+    goals.querySelectorAll(".days button").forEach(b => b.setAttribute("aria-pressed", !!plan.done[b.dataset.key]));
+    const n = Object.keys(plan.done).length;
+    document.getElementById("progress").textContent = n ? `${n} ${n === 1 ? "check-in" : "check-ins"} this week. Keep going.` : "No check-ins yet this week.";
+    try { localStorage.setItem("axis-week", JSON.stringify(plan)); } catch {}
+  }
+  goals.addEventListener("click", e => {
+    const b = e.target.closest(".days button");
+    if (!b) return;
+    if (plan.done[b.dataset.key]) delete plan.done[b.dataset.key]; else plan.done[b.dataset.key] = 1;
+    update();
+  });
+  own.addEventListener("input", () => { plan.own = own.value; update(); });
+  document.getElementById("clearWeek").addEventListener("click", () => { plan.done = {}; update(); });
+  update();
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
